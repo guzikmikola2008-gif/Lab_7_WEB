@@ -1,0 +1,92 @@
+/* 1. CSS-змінні для кольорів (Мінімальна палітра) */
+:root {
+    --bg: #fdfdfd;          /* Дуже світлий фон сторінки */
+    --text: #222222;        /* Читабельний основний текст */
+    --accent: #2b6cb0;      /* Акцентний синій колір для посилань і ліній */
+    --muted: #555555;       /* Другорядний текст */
+    --note-bg: #f0f4f8;     /* Легкий фон для цитати */
+}
+
+/* 2. Базова типографіка сторінки */
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    margin: 40px; /* Відступи від країв екрана */
+}
+
+/* 3. Ієрархія заголовків та тексту */
+h2 {
+    font-size: 2rem;
+    color: #111111;
+    letter-spacing: 0.5px;
+    margin-bottom: 0.5rem;
+}
+
+/* Псевдоелемент: декоративна лінія під заголовком */
+h2::after {
+    content: "";
+    display: block;
+    width: 70px;
+    height: 4px;
+    background-color: var(--accent);
+    margin-top: 10px;
+    border-radius: 2px;
+}
+
+.subtitle {
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+p, ul {
+    margin-bottom: 1rem;
+}
+
+li {
+    margin-bottom: 0.4rem;
+}
+
+/* 4. Блок примітки (цитати) */
+.note {
+    background-color: var(--note-bg);
+    border-left: 4px solid var(--accent);
+    padding: 15px 20px;
+    font-style: italic;
+    margin: 20px 0;
+}
+
+/* 5. Другорядна інформація (підпис) */
+.meta {
+    color: var(--muted);
+    font-size: 0.85rem;
+}
+
+/* 6. Інтерактивні стани посилань */
+a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 4px; /* Лінія підкреслення трохи нижче тексту */
+}
+
+a:visited {
+    color: #6b4aa5; /* Колір відвіданого посилання */
+}
+
+a:hover {
+    color: #1f4e85;
+    text-decoration-thickness: 2px; /* Товща лінія при наведенні */
+}
+
+a:active {
+    opacity: 0.7; /* Легка прозорість при кліку */
+}
+
+a:focus-visible {
+    outline: 2px dashed var(--accent);
+    outline-offset: 3px;
+}
